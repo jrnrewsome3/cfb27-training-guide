@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Football 27 — Beginner to Advanced Training Guide</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --card: #1a2332;
+    --accent: #c8102e;
+    --gold: #f1c40f;
+    --text: #e8edf2;
+    --muted: #8b9bb4;
+    --border: #2a3548;
+    --success: #2ecc71;
+    --info: #3498db;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+  header {
+    background: linear-gradient(135deg, #1a2332 0%, #0f1419 100%);
+    border-bottom: 3px solid var(--accent);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+  }
+  header h1 { font-size: 2.1rem; margin-bottom: 0.4rem; letter-spacing: -0.02em; }
+  header p { color: var(--muted); font-size: 1.05rem; }
+  nav {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.4rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: transparent;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+  nav a:hover { background: var(--accent); border-color: var(--accent); }
+  section {
+    margin: 2.5rem 0;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.75rem;
+    border: 1px solid var(--border);
+  }
+  h2 {
+    font-size: 1.55rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border);
+  }
+  h3 { font-size: 1.2rem; color: var(--info); margin: 1.4rem 0 0.6rem; }
+  h4 { font-size: 1.05rem; color: var(--success); margin: 1rem 0 0.4rem; }
+  p, li { margin-bottom: 0.55rem; }
+  ul, ol { padding-left: 1.4rem; margin-bottom: 1rem; }
+  .path {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.2rem 0;
+  }
+  .path-step {
+    background: #243044;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .path-step span { display: block; font-size: 0.75rem; color: var(--muted); font-weight: 400; margin-top: 0.2rem; }
+  .callout {
+    background: #243044;
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .callout.gold { border-left-color: var(--gold); }
+  .callout.green { border-left-color: var(--success); }
+  .callout.blue { border-left-color: var(--info); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.65rem 0.75rem;
+    text-align: left;
+  }
+  th { background: #243044; color: var(--gold); font-weight: 600; }
+  tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+  .cheat {
+    background: #121820;
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin: 1.5rem 0;
+  }
+  .cheat h3 { color: var(--gold); margin-top: 0; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 700px) {
+    .two-col { grid-template-columns: 1fr; }
+    header h1 { font-size: 1.6rem; }
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    vertical-align: middle;
+  }
+  .badge.beg { background: #27ae60; }
+  .badge.int { background: #2980b9; }
+  .badge.adv { background: #8e44ad; }
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+  .print-only { display: none; }
+  @media print {
+    body { background: white; color: #111; font-size: 11pt; }
+    nav, .no-print { display: none !important; }
+    .print-only { display: block; }
+    section, .cheat {
+      background: white;
+      border: 1px solid #ccc;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      margin: 0.8rem 0;
+      padding: 0.8rem;
+    }
+    h2 { color: #c8102e; border-color: #ccc; }
+    h3 { color: #1a5276; }
+    th { background: #eee; color: #111; }
+    .path-step { background: #f5f5f5; border-color: #ccc; }
+    .callout { background: #f9f9f9; }
+    a { color: #111; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>College Football 27</h1>
+  <p>Complete Beginner → Advanced Training Guide & Printable Cheat Sheets</p>
+  <p style="margin-top:0.5rem;font-size:0.95rem;opacity:0.85;">Pathway to mastery • Offense & Defense systems • Situational football</p>
+</header>
+
+<nav class="no-print">
+  <a href="#pathway">Pathway</a>
+  <a href="#beginner">Beginner</a>
+  <a href="#intermediate">Intermediate</a>
+  <a href="#advanced">Advanced</a>
+  <a href="#offense-cheat">Offense Cheat</a>
+  <a href="#defense-cheat">Defense Cheat</a>
+  <a href="#coverages">Coverages</a>
+  <a href="#situational">Situational</a>
+  <a href="#practice">Practice Plan</a>
+</nav>
+
+<div class="container">
+
+<!-- PATHWAY -->
+<section id="pathway">
+  <h2>Your Learning Pathway</h2>
+  <p>Don’t try to learn everything at once. Follow this order. Master each stage before moving on.</p>
+  <div class="path">
+    <div class="path-step">1. Settings & Controls<br><span>30–60 min</span></div>
+    <div class="path-step">2. Basic Offense<br><span>3–5 games</span></div>
+    <div class="path-step">3. Basic Defense<br><span>3–5 games</span></div>
+    <div class="path-step">4. Reading Shells<br><span>1 week</span></div>
+    <div class="path-step">5. Adjustments<br><span>Ongoing</span></div>
+    <div class="path-step">6. Systems & Situations<br><span>Mastery</span></div>
+  </div>
+  <div class="callout gold">
+    <strong>Rule of progress:</strong> Play Practice Mode or Dynasty vs CPU on All-American first. Online and Heisman come after you have a system.
+  </div>
+</section>
+
+<!-- BEGINNER -->
+<section id="beginner">
+  <h2><span class="badge beg">Beginner</span> Foundation (Week 1)</h2>
+
+  <h3>1. Must-Change Settings</h3>
+  <p>Go to Settings → Gameplay / Controls before your first real game.</p>
+  <ul>
+    <li><strong>Passing Type:</strong> Placement & Accuracy (recommended) or Placement. Avoid Classic if you want real control.</li>
+    <li><strong>Reticle Speed:</strong> 5–12 (start around 8). Higher = faster lead, harder to control.</li>
+    <li><strong>Receiver Cam / Ball Cam:</strong> Experiment; most competitive players use a mix or Ball Cam for deep balls.</li>
+    <li><strong>Switch Assist / Switch Stick Delay:</strong> Lower delay = faster user switches on defense.</li>
+    <li><strong>Auto Strafe / Heat Seeker:</strong> Turn Off or low for more control once comfortable.</li>
+    <li><strong>Coach Mode / Suggestions:</strong> Useful while learning playbooks, then turn off.</li>
+  </ul>
+
+  <h3>2. Core Controls You Must Own First</h3>
+  <div class="two-col">
+    <div>
+      <h4>Offense Essentials</h4>
+      <ul>
+        <li><strong>Hot Routes:</strong> Hold Triangle/Y then button for route</li>
+        <li><strong>Pass Lead:</strong> Left stick while throwing</li>
+        <li><strong>Motion:</strong> Left stick (scroll to player first — D-pad motion is gone)</li>
+        <li><strong>Slide Protection:</strong> Right stick</li>
+        <li><strong>Hurry-Up / Spike / Kneel:</strong> Know the D-pad menus</li>
+        <li><strong>Player Lock:</strong> Useful for receiver control or option reads</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Defense Essentials</h4>
+      <ul>
+        <li><strong>L1 / LB:</strong> Custom Adjustment Macros</li>
+        <li><strong>R1 / RB:</strong> Coverage Shells + QB Contain</li>
+        <li><strong>L2 / LT:</strong> Global Coverage Adjustments</li>
+        <li><strong>Triangle / Y:</strong> Individual defender adjustments</li>
+        <li><strong>Right Stick Left/Right:</strong> DL / LB adjustments</li>
+        <li><strong>Switch Player:</strong> Fast switching is the difference between good and elite D</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Beginner goal:</strong> Call a play, hot-route one receiver, make a simple pre-snap read (one-high vs two-high safety), and complete the throw without forcing it.
+  </div>
+
+  <h3>3. First Offensive System (Keep It Tiny)</h3>
+  <p>Pick <strong>one</strong> formation family and master 6–8 plays inside it. Recommended starter packages:</p>
+  <ul>
+    <li><strong>Gun Bunch / Trips</strong> — great for teaching spacing and man-beaters</li>
+    <li><strong>I-Form or Singleback</strong> — teaches downhill running and play-action</li>
+    <li><strong>Spread / Empty</strong> — forces you to read the whole field (harder for pure beginners)</li>
+  </ul>
+  <p>Your first 6 plays should include: inside run, outside run/option, quick game (slants/hitches), intermediate crosser or dig, deep shot, and a play-action boot or RPO.</p>
+
+  <h3>4. First Defensive Base</h3>
+  <p>Start with <strong>Cover 3</strong> or a balanced <strong>Cover 4 / Quarters</strong> as your base. Avoid pure man or heavy blitz until you can tackle and switch cleanly.</p>
+</section>
+
+<!-- INTERMEDIATE -->
+<section id="intermediate">
+  <h2><span class="badge int">Intermediate</span> Reading the Game (Weeks 2–4)</h2>
+
+  <h3>Pre-Snap Safety Shells (Most Important Skill)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>What You See</th>
+        <th>Likely Coverage</th>
+        <th>How to Attack</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>One high safety (middle of field)</td>
+        <td>Cover 1 / Cover 3 / Cover 0</td>
+        <td>Attack the seams, deep outs, crossers; be ready for blitz</td>
+      </tr>
+      <tr>
+        <td>Two high safeties</td>
+        <td>Cover 2 / Cover 4 / Quarters / Palms</td>
+        <td>Attack the middle (digs, posts, seams between safeties), flats</td>
+      </tr>
+      <tr>
+        <td>Safety walking down / rotated</td>
+        <td>Possible blitz or Cover 1 Robber</td>
+        <td>Hot routes to the vacated area; check protection</td>
+      </tr>
+      <tr>
+        <td>Corners pressed + one high</td>
+        <td>Man or aggressive Cover 1</td>
+        <td>Slants, zigs, motion, rubs, quick game</td>
+      </tr>
+      <tr>
+        <td>Corners soft + two high</td>
+        <td>Zone (Cover 2/4)</td>
+        <td>High-low concepts, flood one side</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>When to Run Which Defense</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Coverage / Call</th>
+        <th>Best Used When</th>
+        <th>Vulnerable To</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Cover 3</strong></td>
+        <td>Base defense, against balanced attacks, protecting deep</td>
+        <td>Flood concepts, intermediate crossers, four verticals</td>
+      </tr>
+      <tr>
+        <td><strong>Cover 2 / Tampa 2</strong></td>
+        <td>Stopping deep outs and intermediate, forcing underneath</td>
+        <td>Seams, posts, middle of field, run vs light box</td>
+      </tr>
+      <tr>
+        <td><strong>Cover 4 / Quarters</strong></td>
+        <td>Against vertical threats, spread offenses, deep shots</td>
+        <td>Underneath routes, RPOs, quick game, draw</td>
+      </tr>
+      <tr>
+        <td><strong>Cover 1 (Man)</strong></td>
+        <td>You have better athletes, want to take away one side, short yardage</td>
+        <td>Crossing routes, picks/rubs, double moves, mobile QBs</td>
+      </tr>
+      <tr>
+        <td><strong>Cover 0</strong></td>
+        <td>Must get pressure / stop the run / goal line</td>
+        <td>Any deep shot if blitz is picked up</td>
+      </tr>
+      <tr>
+        <td><strong>Man + Blitz packages</strong></td>
+        <td>3rd & long, obvious passing downs, you need a stop</td>
+        <td>Hot routes, screens, draw, misdirection</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout blue">
+    <strong>Intermediate rule:</strong> Call Cover 3 or Cover 4 as your base. Only change when the opponent shows a clear tendency (lots of deep shots → more Cover 4; lots of intermediate crossers → tighter zones or man).
+  </div>
+
+  <h3>Basic Offensive Answers</h3>
+  <ul>
+    <li><strong>vs Man:</strong> Slants, zigs, mesh, motion, stick concepts, option routes</li>
+    <li><strong>vs Cover 2:</strong> Seams, posts, high-low on the flats, deep crossers</li>
+    <li><strong>vs Cover 3:</strong> Flood one side, digs, four verticals (hit the seams), curl-flat</li>
+    <li><strong>vs Cover 4:</strong> Intermediate digs/crossers, RPOs, draws, short game to force soft zones to bite</li>
+    <li><strong>vs Blitz:</strong> Hot routes to the blitz side, slide protection, quick game, screens</li>
+  </ul>
+</section>
+
+<!-- ADVANCED -->
+<section id="advanced">
+  <h2><span class="badge adv">Advanced</span> Building a Real System</h2>
+
+  <h3>Custom Adjustments & Macros (CFB 27 Focus)</h3>
+  <p>CFB 27 gives you powerful pre-set custom adjustments. Use L1/LB to call them instantly.</p>
+  <ul>
+    <li>Create 4–6 macros you actually use: e.g. “Cloud Flats”, “Hard Flats”, “Press Man”, “Contain + Spy”, “Pinch DL + Crash”, “Roll Coverage to WR1”.</li>
+    <li>Practice calling them in Practice Mode until muscle memory is automatic.</li>
+    <li>Combine with R1/RB coverage shells and right-stick DL/LB shifts.</li>
+  </ul>
+
+  <h3>Smart Zones & Plaster Logic</h3>
+  <p>Use these to match the situation:</p>
+  <ul>
+    <li><strong>Aggressive / Ultra Aggressive zones</strong> — when you expect quick game or screens.</li>
+    <li><strong>Conservative / Ultra Conservative</strong> — when protecting a lead or against deep threats.</li>
+    <li><strong>Plaster</strong> — critical vs mobile QBs and scramble drills. Set it to trigger on out-of-pocket.</li>
+    <li><strong>Roll Coverage</strong> — shade help toward the opponent’s best receiver or the field/boundary.</li>
+  </ul>
+
+  <h3>Advanced Offensive Thinking</h3>
+  <ol>
+    <li>Have a <strong>base formation</strong> and 2–3 complementary looks (same personnel, different alignments).</li>
+    <li>Every formation should have: run, play-action, quick game, intermediate, deep, and a “get me out of trouble” concept.</li>
+    <li>Use motion and shifts to force the defense to declare man vs zone and to create leverage.</li>
+    <li>Protect first. If you cannot block, you cannot throw. Learn slide protection and chip helps.</li>
+    <li>Tempo is a weapon. Speed up when the defense is confused; slow down when you need a perfect call.</li>
+  </ol>
+
+  <h3>Defensive Identity</h3>
+  <p>Pick one primary identity and build around it:</p>
+  <ul>
+    <li><strong>Zone Match / Quarters heavy</strong> — modern, great vs spread</li>
+    <li><strong>Cover 3 Cloud / Match</strong> — balanced and forgiving</li>
+    <li><strong>Multiple / Disguise</strong> — show two-high, rotate to one-high post-snap</li>
+    <li><strong>Pressure-first</strong> — only if your secondary can cover 1-on-1</li>
+  </ul>
+  <div class="callout green">
+    <strong>Advanced goal:</strong> You should be able to explain <em>why</em> you called every defensive play and what you will adjust to if the opponent beats it twice.
+  </div>
+</section>
+
+<!-- OFFENSE CHEAT SHEET -->
+<section id="offense-cheat" class="cheat">
+  <h3>📄 Printable Offense Cheat Sheet</h3>
+  <div class="two-col">
+    <div>
+      <h4>Pre-Snap Checklist</h4>
+      <ol>
+        <li>Count the box (run vs pass)</li>
+        <li>Safety shell (1-high / 2-high)</li>
+        <li>Corner depth (press / soft)</li>
+        <li>Any obvious blitz look?</li>
+        <li>Hot route / protection if needed</li>
+        <li>Motion to confirm man/zone</li>
+      </ol>
+      <h4>Key Buttons (Xbox / PS)</h4>
+      <ul>
+        <li>Hot Route: Y / △ then receiver button</li>
+        <li>Motion: Left stick (select player first)</li>
+        <li>Slide Protection: Right stick</li>
+        <li>Pass Lead: Left stick while throwing</li>
+        <li>High / Low Throw: modifiers as needed</li>
+        <li>Audible: X / □ or D-pad menus</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Coverage Beaters (Quick Reference)</h4>
+      <ul>
+        <li><strong>Man:</strong> Slant, Zig, Mesh, Option routes, Motion</li>
+        <li><strong>Cover 2:</strong> Seam, Post, High-Low flat</li>
+        <li><strong>Cover 3:</strong> Flood, Dig, 4 Verts (seams)</li>
+        <li><strong>Cover 4:</strong> Intermediate crossers, RPO, Draw</li>
+        <li><strong>Blitz:</strong> Hot to the free rusher side, Screen, Slide protect</li>
+      </ul>
+      <h4>Situational Offense</h4>
+      <ul>
+        <li>3rd & short: Power / Iso / QB sneak or quick slant</li>
+        <li>3rd & long: Flood / Mesh / High-low concepts</li>
+        <li>Red Zone: Fade, Corner, Slant-flat, Run heavy</li>
+        <li>2-minute: Tempo + sideline throws + clock awareness</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DEFENSE CHEAT SHEET -->
+<section id="defense-cheat" class="cheat">
+  <h3>📄 Printable Defense Cheat Sheet</h3>
+  <div class="two-col">
+    <div>
+      <h4>Pre-Snap Defense Flow</h4>
+      <ol>
+        <li>Call base coverage (C3 or C4)</li>
+        <li>Check offensive formation & personnel</li>
+        <li>Apply macro / shell if needed (L1 / R1)</li>
+        <li>Adjust DL / LB with right stick</li>
+        <li>User the most dangerous gap or matchup</li>
+        <li>Be ready to switch post-snap</li>
+      </ol>
+      <h4>Key Defensive Controls (CFB 27)</h4>
+      <ul>
+        <li><strong>L1 / LB</strong> — Custom Adjustment Macros</li>
+        <li><strong>R1 / RB</strong> — Coverage Shells + Contain</li>
+        <li><strong>L2 / LT</strong> — Global Coverage Adjustments</li>
+        <li><strong>Y / △</strong> — Individual Coverage Adjust</li>
+        <li><strong>RS ←</strong> — Defensive Line shifts</li>
+        <li><strong>RS →</strong> — Linebacker shifts</li>
+      </ul>
+    </div>
+    <div>
+      <h4>When to Change Coverage</h4>
+      <ul>
+        <li>Opponent keeps hitting deep → more Cover 4 / Safety depth</li>
+        <li>Opponent lives underneath → Aggressive zones / Hard flats</li>
+        <li>Opponent runs a lot → Pinch / Crash / more box defenders</li>
+        <li>Mobile QB → Contain + Spy + Plaster On</li>
+        <li>Must-have stop → Man + Blitz or Cover 0 (know the risk)</li>
+      </ul>
+      <h4>User Defender Tips</h4>
+      <ul>
+        <li>User a linebacker or safety most of the time</li>
+        <li>Do not over-pursue; keep leverage</li>
+        <li>Switch early on deep routes</li>
+        <li>Use the new tackle stick with discipline</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGES DEEP -->
+<section id="coverages">
+  <h2>Coverage Deep Dive — When & Why</h2>
+  <h3>Cover 3 (Your Default)</h3>
+  <p>Three deep defenders, four underneath. Excellent balance. Use as base vs most offenses. Adjust flats (cloud vs hard) based on whether they attack the flat or the intermediate.</p>
+
+  <h3>Cover 2 / Tampa 2</h3>
+  <p>Two deep safeties, five underneath. Great vs intermediate and deep outs. Weak vs seams and posts. Tampa 2 drops the MLB deeper — good vs digs but weaker vs run and short middle.</p>
+
+  <h3>Cover 4 / Quarters</h3>
+  <p>Four deep defenders. Best vs vertical spread attacks. Can be soft underneath — pair with aggressive underneath zones or occasional blitz to keep them honest.</p>
+
+  <h3>Man Coverage (Cover 1 / Cover 0)</h3>
+  <p>Use when you have athletic advantages or need to take away a specific side. In CFB 27, man has better tools vs stacks and bunches (Combo, Triangle, Lock options). Always have a plan for crossing routes and mobile QBs.</p>
+
+  <h3>Match / Quarters Match Concepts</h3>
+  <p>Modern defenses “match” routes instead of pure zone drops. Learn the basic match rules for trips, stack, and bunch so your zones don’t get picked apart by option routes.</p>
+</section>
+
+<!-- SITUATIONAL -->
+<section id="situational">
+  <h2>Situational Football</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Situation</th>
+        <th>Offense Priority</th>
+        <th>Defense Priority</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1st & 10</td>
+        <td>Establish run or intermediate, stay on schedule</td>
+        <td>Base coverage, stop the explosive</td>
+      </tr>
+      <tr>
+        <td>2nd & long</td>
+        <td>High-percentage, stay in manageable 3rd</td>
+        <td>Possible pressure or tighter coverage</td>
+      </tr>
+      <tr>
+        <td>3rd & short</td>
+        <td>Power run, QB sneak, quick slant</td>
+        <td>Stack the box, man or Cover 0 possible</td>
+      </tr>
+      <tr>
+        <td>3rd & long</td>
+        <td>Flood, mesh, high-low, protect first</td>
+        <td>Pressure or Cover 2/4 with aggressive flats</td>
+      </tr>
+      <tr>
+        <td>Red Zone</td>
+        <td>Fades, corners, run, slant-flat</td>
+        <td>Tighter zones, man, goal-line packages</td>
+      </tr>
+      <tr>
+        <td>Two-minute</td>
+        <td>Sideline, tempo, clock management</td>
+        <td>Prevent deep, force in-bounds</td>
+      </tr>
+      <tr>
+        <td>Protecting lead</td>
+        <td>Run, short passes, burn clock</td>
+        <td>Conservative zones, contain, force them to drive</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PRACTICE PLAN -->
+<section id="practice">
+  <h2>30-Day Practice Plan to Get Good</h2>
+  <h3>Week 1 — Controls & One Formation</h3>
+  <ul>
+    <li>Practice Mode: 20 min hot routes + pass leading every day</li>
+    <li>Play 5–7 Dynasty or Play Now games using only one formation family</li>
+    <li>Focus: complete passes without forcing, simple pre-snap reads</li>
+  </ul>
+  <h3>Week 2 — Defense Basics + Reading Shells</h3>
+  <ul>
+    <li>Practice Mode: user LB/Safety, switch on deep routes</li>
+    <li>Call only Cover 3 and Cover 4; learn when each gets beat</li>
+    <li>Start recognizing 1-high vs 2-high every snap</li>
+  </ul>
+  <h3>Week 3 — Answers & Adjustments</h3>
+  <ul>
+    <li>Build 4–6 custom macros</li>
+    <li>Have a specific beater for Man, Cover 2, Cover 3, Cover 4</li>
+    <li>Practice slide protection and hot routes vs simulated blitz</li>
+  </ul>
+  <h3>Week 4 — Situational & Full System</h3>
+  <ul>
+    <li>Red zone, 3rd down, two-minute drills in Practice</li>
+    <li>Play full games with a written “game plan” (base formation + 2 counters)</li>
+    <li>Review your last 3 losses: what coverage or concept repeatedly beat you?</li>
+  </ul>
+  <div class="callout gold">
+    <strong>Long-term:</strong> Watch your own replays. The fastest way to improve is seeing exactly where your eyes and decisions go wrong.
+  </div>
+</section>
+
+<!-- EXTRA TIPS -->
+<section>
+  <h2>Extra High-Value Tips</h2>
+  <ul>
+    <li><strong>Don’t spam one play.</strong> Even the best money play dies when the opponent adjusts. Have a counter ready.</li>
+    <li><strong>Coach Chat</strong> (College feature): You get limited uses. Save them for cold key players in big moments or hostile environments.</li>
+    <li><strong>Dynamic Subs & Fatigue:</strong> Monitor them, especially in Dynasty and longer games.</li>
+    <li><strong>Home Field / Crowd:</strong> In big road games, simplify your offense and use more pre-snap motion to slow the defense down.</li>
+    <li><strong>Run game still matters.</strong> Online meta can swing, but physical downhill runs and well-timed RPOs remain powerful.</li>
+    <li><strong>Official controls:</strong> Bookmark EA’s Controls Hub and the in-game Controls screen. Layouts change — verify with the current patch.</li>
+  </ul>
+</section>
+
+</div>
+
+<footer>
+  <p>College Football 27 Training Guide — Beginner to Advanced Pathway</p>
+  <p>Built for sharing • Print the cheat sheet sections • Practice with purpose</p>
+  <p style="margin-top:0.6rem;font-size:0.8rem;">Controls and features based on CFB 27 systems (custom adjustments, smart zones, plaster, match coverage). Always verify button layouts in-game after title updates.</p>
+</footer>
+
+</body>
+</html>
