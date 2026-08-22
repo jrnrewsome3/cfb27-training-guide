@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#073e67" />
+<title>Shark Boss Fishing</title>
+<style>
+:root{--navy:#063a5e;--deep:#032f50;--cyan:#9cf3ff;--gold:#ffd54f;--danger:#ff4964;--ok:#61e7a5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#032f50;color:white;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit}.hidden{display:none!important}
+#game{position:fixed;inset:0;overflow:hidden;touch-action:none;user-select:none;background:linear-gradient(#8deeff 0 14%,#26b7df 14% 35%,#0b82b6 58%,#064f7c 78%,#043253 100%)}
+#game.dangerFlash{animation:dangerFlash .22s 3}@keyframes dangerFlash{50%{box-shadow:inset 0 0 80px #ff1f3d}}
+.skyline{position:absolute;left:0;right:0;top:13%;height:4px;background:#d7fbff88;box-shadow:0 4px 0 #087aa8}.boat{position:absolute;top:14.5%;left:8%;font-size:44px;filter:drop-shadow(0 4px 2px #023);z-index:4}.bubbles{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#fff7 0 2px,transparent 3px),radial-gradient(circle,#fff4 0 1px,transparent 2px);background-size:90px 110px,130px 160px;background-position:12px 45px,70px 90px;opacity:.28}
+.hud{position:absolute;z-index:30;top:max(8px,env(safe-area-inset-top));left:8px;right:8px;display:flex;gap:6px;align-items:stretch}.pill{background:#003e64e8;border:2px solid #b8f5ff;border-radius:15px;padding:7px 9px;font-weight:900;font-size:13px;box-shadow:0 3px 0 #002943;white-space:nowrap}.bossHud{flex:1;min-width:120px}.bossLine{display:flex;justify-content:space-between;gap:5px;font-size:12px}.bar{height:9px;background:#17384c;border-radius:10px;overflow:hidden;margin-top:4px}.fill{height:100%;width:0;background:var(--danger);transition:width .18s}.helpBtn{min-width:42px;border:2px solid #b8f5ff;border-radius:15px;background:#003e64e8;color:#fff;font-size:20px;font-weight:950;box-shadow:0 3px 0 #002943}.hearts{letter-spacing:1px}
+#status{position:absolute;z-index:24;top:21%;left:50%;transform:translateX(-50%);background:#002f50e8;border:2px solid #aef3ff;border-radius:18px;padding:8px 14px;text-align:center;font-size:15px;font-weight:950;pointer-events:none;max-width:90vw;opacity:0;transition:opacity .15s}#status.show{opacity:1}#status.warn{background:#7d1429ee;border-color:#ffb2be}#status.good{background:#075a47ee;border-color:#9ff6d0}
+#line{position:absolute;width:3px;background:#fff9;transform-origin:top;z-index:8;pointer-events:none}#hook{position:absolute;width:30px;height:30px;border:4px solid white;border-left:0;border-top:0;border-radius:0 0 16px 0;transform:rotate(45deg);z-index:12;filter:drop-shadow(0 2px 2px #023);pointer-events:none}#hook.hurt{filter:drop-shadow(0 0 12px #ff304f)}
+.creature{position:absolute;z-index:9;will-change:transform,left,top;filter:drop-shadow(0 4px 3px #0238)}.creature .emoji{display:block}.fish{font-size:44px}.goldfish{font-size:47px}.whale{font-size:78px}.shark{font-size:108px;z-index:11}.shark.vulnerable{filter:drop-shadow(0 0 14px #ffe76b) drop-shadow(0 4px 3px #0238)}.shark.attack{filter:drop-shadow(0 0 18px #ff3b55)}.label{position:absolute;top:-23px;left:50%;transform:translateX(-50%);background:#002f50e8;border:1px solid #b8f5ff;border-radius:10px;padding:2px 7px;font-size:12px;font-weight:950;white-space:nowrap}.shark .label{background:#7d1429ee;border-color:#ffb2be}
+.hint{position:absolute;z-index:22;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#003e64e8;border:1px solid #aef3ff;border-radius:20px;padding:8px 12px;font-size:13px;font-weight:850;white-space:nowrap;pointer-events:none}.pop{position:absolute;z-index:40;font-size:28px;font-weight:950;text-shadow:0 2px 3px #002;pointer-events:none;animation:pop .75s forwards}@keyframes pop{to{transform:translateY(-50px) scale(1.25);opacity:0}}
+.overlay{position:absolute;z-index:60;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(#74e7ffef,#128ab9f2 42%,#043353f8)}.card{width:min(94vw,470px);max-height:92vh;overflow:auto;background:#003e64f7;border:3px solid #b7f2ff;border-radius:28px;padding:20px;text-align:center;box-shadow:0 18px 45px #001a2b}.hero{font-size:56px}.card h1{font-size:30px;margin:5px 0}.card h2{margin:4px 0 8px}.sub{margin:4px 0 12px;color:#d7f8ff}.steps{text-align:left;background:#032f4ddd;border-radius:16px;padding:10px 13px;margin:12px 0}.steps div{margin:7px 0;font-weight:760}.levels{display:grid;gap:7px;text-align:left;margin:10px 0}.levelRow{background:#063453;border:1px solid #6fd9f5;border-radius:13px;padding:9px 11px;font-size:14px}.levelRow b{display:block;color:#ffe16a}.levelRow strong{color:#ff98aa}.mainBtn,.secondaryBtn{width:100%;border:0;border-radius:17px;font-size:20px;font-weight:950;padding:14px;cursor:pointer;margin-top:9px}.mainBtn{background:var(--gold);color:#183a4f;box-shadow:0 5px 0 #bd9000}.secondaryBtn{background:#0c6f99;color:#fff;border:2px solid #a8efff;box-shadow:0 4px 0 #00334f}.mainBtn:active,.secondaryBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #00334f}.tip{font-size:13px;color:#c9f6ff;margin-top:9px}
+#attackRing{position:absolute;z-index:10;width:92px;height:92px;border:5px solid #ff3d58;border-radius:50%;display:none;pointer-events:none;animation:pulse .34s infinite alternate;transform:translate(-50%,-50%)}@keyframes pulse{to{transform:translate(-50%,-50%) scale(1.18);opacity:.55}}
+@media(max-width:430px){.pill{font-size:11px;padding:6px 7px}.helpBtn{min-width:38px}.bossLine{font-size:10px}.hero{font-size:48px}.card h1{font-size:26px}.steps,.levelRow{font-size:13px}.shark{font-size:94px}.whale{font-size:68px}.fish{font-size:40px}.hint{font-size:12px}}
+</style>
+</head>
+<body>
+<div id="game">
+  <div class="bubbles"></div><div class="skyline"></div><div class="boat">🚤</div>
+  <div id="start" class="overlay"><div class="card">
+    <div class="hero">🎣🌊🦈</div><h1>SHARK BOSS FISHING</h1><p class="sub">Catch fish. Dodge the shark. Strike when it misses.</p>
+    <div class="steps">
+      <div>🎣 <b>MOVE:</b> drag your finger, Apple Pencil, or mouse to move the hook.</div>
+      <div>🐟 <b>CATCH:</b> touch fish with the hook. Golden fish give a bonus heart.</div>
+      <div>🐋 <b>WHALES:</b> take several hits and are worth bonus points.</div>
+      <div>🦈 <b>SHARK ATTACK:</b> when the red warning appears, MOVE AWAY. A bite costs a heart.</div>
+      <div>⚡ <b>BEAT THE BOSS:</b> after the shark misses a charge it turns GOLD. Hit it then — that is when it is vulnerable.</div>
+      <div>❤️ <b>DON'T GET BITTEN:</b> lose all your hearts and the level is over.</div>
+    </div>
+    <div class="levels">
+      <div class="levelRow"><b>LEVEL 1 — CORAL COVE</b>8 fish • 1 whale • 6-hit boss • 4 hearts • 70 sec</div>
+      <div class="levelRow"><b>LEVEL 2 — BELUGA BAY</b>11 fish • 2 whales • 9-hit boss • faster charges • 60 sec</div>
+      <div class="levelRow"><b>LEVEL 3 — SHARK STORM</b>14 fish • 3 whales • <strong>12-hit MEGA SHARK</strong> • 3 hearts • 50 sec</div>
+    </div>
+    <button id="startBtn" class="mainBtn">▶ START ADVENTURE</button><div class="tip">Tip: the game feels best with the iPad turned sideways.</div>
+  </div></div>
+
+  <div id="help" class="overlay hidden"><div class="card"><div class="hero">❓🎣</div><h2>HOW TO PLAY</h2>
+    <div class="steps"><div>1️⃣ Drag to move the hook.</div><div>2️⃣ Catch the fish goal shown at the top.</div><div>3️⃣ Whales need several hits.</div><div>4️⃣ When the Shark Boss appears, watch for <b>SHARK CHARGE!</b></div><div>5️⃣ Move the hook out of the red target before the shark lunges.</div><div>6️⃣ If the shark misses, it glows gold for a moment. Hit it then.</div><div>7️⃣ A shark bite removes one heart. Golden fish can restore one heart.</div></div>
+    <button id="closeHelp" class="mainBtn">BACK TO GAME</button>
+  </div></div>
+
+  <div class="hud">
+    <div class="pill">LV <span id="levelNum">1</span></div>
+    <div class="pill">🐟 <span id="fishCount">0</span>/<span id="fishGoal">8</span></div>
+    <div class="pill">❤️ <span id="lives">4</span></div>
+    <div class="pill">⏱️ <span id="time">70</span></div>
+    <div class="pill bossHud"><div class="bossLine"><span>🦈 <span id="bossName">LOCKED</span></span><span id="bossHpText">—</span></div><div class="bar"><div id="fill" class="fill"></div></div></div>
+    <button id="helpBtn" class="helpBtn" aria-label="Instructions">?</button>
+  </div>
+
+  <div id="status"></div><div id="attackRing"></div><div id="line"></div><div id="hook"></div>
+  <div class="hint">🎣 Drag to fish • ⭐ <span id="score">0</span></div>
+
+  <div id="result" class="overlay hidden"><div class="card"><div id="resultHero" class="hero">🏆</div><h2 id="resultTitle">LEVEL COMPLETE!</h2><p id="resultText"></p><button id="nextBtn" class="mainBtn">NEXT LEVEL ▶</button><button id="retryBtn" class="secondaryBtn hidden">TRY AGAIN</button></div></div>
+</div>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s);
+const game=$('#game'),start=$('#start'),help=$('#help'),result=$('#result'),hook=$('#hook'),line=$('#line'),status=$('#status'),attackRing=$('#attackRing');
+const fishCountEl=$('#fishCount'),fishGoalEl=$('#fishGoal'),levelNumEl=$('#levelNum'),timeEl=$('#time'),livesEl=$('#lives'),scoreEl=$('#score'),bossNameEl=$('#bossName'),bossHpText=$('#bossHpText'),fill=$('#fill');
+const LEVELS=[
+ {name:'CORAL COVE',goal:8,whales:1,whaleHP:3,bossHP:6,time:70,lives:4,speed:1,attackEvery:3200,warning:850,vulnerable:1600},
+ {name:'BELUGA BAY',goal:11,whales:2,whaleHP:4,bossHP:9,time:60,lives:4,speed:1.45,attackEvery:2500,warning:700,vulnerable:1300},
+ {name:'SHARK STORM',goal:14,whales:3,whaleHP:5,bossHP:12,time:50,lives:3,speed:1.9,attackEvery:1800,warning:560,vulnerable:950}
+];
+let levelIndex=0,started=false,paused=false,drag=false,totalScore=0,fishCaught=0,lives=4,seconds=70,things=[],timer=null;
+let boss=null,bossHP=0,bossMax=0,bossUnlocked=false,bossVulnerable=false,bossAttacking=false,nextAttackAt=0,invincibleUntil=0;
+let hx=innerWidth*.50,hy=innerHeight*.52,lastFrame=performance.now();
+const L=()=>LEVELS[levelIndex];
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function showStatus(text,type='',ms=1200){status.textContent=text;status.className='show'+(type?' '+type:'');clearTimeout(showStatus.t);showStatus.t=setTimeout(()=>status.className='',ms)}
+function pop(x,y,text){const p=document.createElement('div');p.className='pop';p.textContent=text;p.style.left=x+'px';p.style.top=y+'px';game.appendChild(p);setTimeout(()=>p.remove(),780)}
+function setHook(x,y){hx=clamp(x,15,innerWidth-42);hy=clamp(y,innerHeight*.23,innerHeight-58);hook.style.left=hx+'px';hook.style.top=hy+'px';const ox=innerWidth*.16,oy=innerHeight*.18,dx=hx-ox,dy=hy-oy,len=Math.hypot(dx,dy);line.style.left=ox+'px';line.style.top=oy+'px';line.style.height=len+'px';line.style.transform=`rotate(${Math.atan2(dy,dx)*180/Math.PI-90}deg)`;if(started&&!paused)hitCheck()}
+function clearThings(){things.forEach(o=>o.el?.remove());things=[];boss=null}
+function makeLabel(el,text){const lab=document.createElement('span');lab.className='label';lab.textContent=text;el.appendChild(lab);return lab}
+function add(type){
+ const el=document.createElement('div');el.className='creature '+type;const emoji=document.createElement('span');emoji.className='emoji';
+ const gold=type==='fish'&&Math.random()<.11; if(gold){type='goldfish';el.className='creature goldfish'}
+ emoji.textContent=type==='fish'?(Math.random()>.5?'🐟':'🐠'):type==='goldfish'?'🐡':type==='whale'?(Math.random()>.5?'🐋':'🐳'):'🦈';el.appendChild(emoji);
+ const hp=type==='whale'?L().whaleHP:type==='shark'?L().bossHP:1; if(type==='whale')makeLabel(el,'❤️'.repeat(hp)); if(type==='shark')makeLabel(el,'BOSS');
+ el.style.left=(5+Math.random()*78)+'vw';el.style.top=(31+Math.random()*49)+'vh';game.appendChild(el);
+ const base=type==='fish'||type==='goldfish'?.040:type==='whale'?.022:.045;const o={el,type,hp,maxHP:hp,cool:0,speed:base*L().speed,dir:Math.random()>.5?1:-1,vy:(Math.random()-.5)*.016*L().speed};things.push(o);return o;
+}
+function setupHud(){levelNumEl.textContent=levelIndex+1;fishGoalEl.textContent=L().goal;fishCountEl.textContent=fishCaught;livesEl.textContent=lives;timeEl.textContent=seconds;scoreEl.textContent=totalScore;bossNameEl.textContent='LOCKED';bossHpText.textContent='—';fill.style.width='0%'}
+function beginLevel(){
+ clearInterval(timer);clearThings();started=true;paused=false;drag=false;fishCaught=0;lives=L().lives;seconds=L().time;bossHP=L().bossHP;bossMax=L().bossHP;bossUnlocked=false;bossVulnerable=false;bossAttacking=false;nextAttackAt=0;invincibleUntil=0;setupHud();result.classList.add('hidden');start.classList.add('hidden');
+ for(let i=0;i<7+levelIndex*2;i++)add('fish');for(let i=0;i<L().whales;i++)add('whale');showStatus('LEVEL '+(levelIndex+1)+' — '+L().name,'good',1800);
+ timer=setInterval(()=>{if(!started||paused)return;seconds--;timeEl.textContent=seconds;if(seconds<=0)lose('TIME\'S UP!')},1000)
+}
+function startAdventure(){levelIndex=0;totalScore=0;beginLevel()}
+function xy(e){const t=e.touches&&e.touches[0];return t?{x:t.clientX,y:t.clientY}:{x:e.clientX,y:e.clientY}}
+function down(e){if(!started||paused)return;drag=true;const p=xy(e);setHook(p.x,p.y);if(e.cancelable)e.preventDefault()}
+function move(e){if(!drag||!started||paused)return;const p=xy(e);setHook(p.x,p.y);if(e.cancelable)e.preventDefault()}
+function up(){drag=false}
+function hookRect(){return hook.getBoundingClientRect()}
+function overlaps(a,b){return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top}
+function updateWhale(o){const lab=o.el.querySelector('.label');if(lab)lab.textContent='❤️'.repeat(Math.max(0,o.hp))}
+function unlockBoss(){
+ if(bossUnlocked)return;bossUnlocked=true;boss=add('shark');boss.el.style.left='60vw';boss.el.style.top='45vh';bossNameEl.textContent=levelIndex===2?'MEGA SHARK':'SHARK BOSS';bossHpText.textContent=bossHP+'/'+bossMax;fill.style.width='100%';showStatus('⚠️ SHARK BOSS ENTERS! DODGE THE CHARGE!','warn',2200);nextAttackAt=performance.now()+1500
+}
+function hitCheck(){
+ const h=hookRect(),now=performance.now();for(const o of things){if(!o.el.isConnected||now<o.cool)continue;const r=o.el.getBoundingClientRect();if(!overlaps(h,r))continue;o.cool=now+520;
+ if(o.type==='fish'||o.type==='goldfish'){fishCaught++;totalScore+=o.type==='goldfish'?3:1;fishCountEl.textContent=fishCaught;scoreEl.textContent=totalScore;pop(r.left+r.width/2,r.top,o.type==='goldfish'?'✨ +3':'🐟 +1');if(o.type==='goldfish'&&lives<L().lives){lives++;livesEl.textContent=lives;showStatus('GOLDEN FISH! +1 HEART','good',1000)}o.el.remove();setTimeout(()=>{if(started&&!paused)add('fish')},520);if(fishCaught>=L().goal)unlockBoss();continue}
+ if(o.type==='whale'){o.hp--;updateWhale(o);pop(r.left,r.top-8,'💦');if(o.hp<=0){totalScore+=4;scoreEl.textContent=totalScore;pop(r.left,r.top-10,'⭐ +4');o.el.remove();setTimeout(()=>{if(started&&!bossUnlocked)add('whale')},1500)}continue}
+ if(o.type==='shark'){
+   if(!bossVulnerable){showStatus('TOO TOUGH! DODGE ITS CHARGE FIRST','warn',850);pop(r.left,r.top,'🛡️');continue}
+   bossVulnerable=false;o.el.classList.remove('vulnerable');bossHP--;bossHpText.textContent=bossHP+'/'+bossMax;fill.style.width=Math.max(0,bossHP/bossMax*100)+'%';totalScore+=2;scoreEl.textContent=totalScore;pop(r.left,r.top,'⚡ HIT!');showStatus('DIRECT HIT! MOVE — IT WILL ATTACK AGAIN','good',900);nextAttackAt=performance.now()+Math.max(800,L().attackEvery*.58);if(bossHP<=0)winLevel();
+ }
+ }
+}
+function damagePlayer(){const now=performance.now();if(now<invincibleUntil||!started)return;invincibleUntil=now+1400;lives--;livesEl.textContent=lives;hook.classList.add('hurt');game.classList.add('dangerFlash');setTimeout(()=>{hook.classList.remove('hurt');game.classList.remove('dangerFlash')},700);showStatus('🦈 CHOMP! YOU LOST A HEART','warn',1100);pop(hx,hy-25,'💔');if(lives<=0)lose('THE SHARK GOT YOUR LINE!')}
+function sharkAttack(now){
+ if(!boss||!boss.el.isConnected||bossAttacking||bossVulnerable||paused)return;bossAttacking=true;boss.el.classList.add('attack');const targetX=hx+15,targetY=hy+15;attackRing.style.left=targetX+'px';attackRing.style.top=targetY+'px';attackRing.style.display='block';showStatus('⚠️ SHARK CHARGE! MOVE!','warn',L().warning+250);
+ setTimeout(()=>{
+   if(!started||paused||!boss||!boss.el.isConnected){bossAttacking=false;attackRing.style.display='none';return}
+   const r=boss.el.getBoundingClientRect();const sx=r.left+r.width/2,sy=r.top+r.height/2;const dx=targetX-sx,dy=targetY-sy;boss.el.style.transition='transform .22s ease-out';boss.el.style.transform=`translate(${dx}px,${dy}px) scale(1.12)`;
+   setTimeout(()=>{
+     if(!started||!boss||!boss.el.isConnected)return;attackRing.style.display='none';const hookNow={x:hx+15,y:hy+15};const miss=Math.hypot(hookNow.x-targetX,hookNow.y-targetY)>58;if(!miss)damagePlayer();
+     boss.el.style.transition='transform .28s ease-in';boss.el.style.transform='';boss.el.classList.remove('attack');bossAttacking=false;bossVulnerable=true;boss.el.classList.add('vulnerable');showStatus(miss?'⚡ IT MISSED! HIT THE GOLD SHARK NOW!':'⚡ IT BIT! HIT BACK WHILE IT RECOVERS!','good',L().vulnerable);
+     setTimeout(()=>{if(!started||!boss)return;bossVulnerable=false;boss.el.classList.remove('vulnerable');nextAttackAt=performance.now()+Math.max(650,L().attackEvery*.42)},L().vulnerable)
+   },230)
+ },L().warning)
+}
+function winLevel(){started=false;clearInterval(timer);attackRing.style.display='none';bossVulnerable=false;bossAttacking=false;const final=levelIndex===LEVELS.length-1;$('#resultHero').textContent=final?'🏆🦈':'🌟🎣';$('#resultTitle').textContent=final?'OCEAN CHAMPION!':'LEVEL COMPLETE!';$('#resultText').textContent=final?'You defeated the Mega Shark and finished all 3 levels with '+totalScore+' points!':'You beat '+L().name+' with '+lives+' heart'+(lives===1?'':'s')+' left. Score: '+totalScore;$('#nextBtn').textContent=final?'PLAY FROM LEVEL 1':'NEXT LEVEL ▶';$('#retryBtn').classList.add('hidden');result.classList.remove('hidden')}
+function lose(reason){if(!started)return;started=false;clearInterval(timer);attackRing.style.display='none';$('#resultHero').textContent='🌊💥';$('#resultTitle').textContent='TRY AGAIN!';$('#resultText').textContent=reason+' You reached '+fishCaught+'/'+L().goal+' fish. Score: '+totalScore;$('#nextBtn').classList.add('hidden');$('#retryBtn').classList.remove('hidden');result.classList.remove('hidden')}
+function nextLevel(){if(levelIndex<LEVELS.length-1){levelIndex++;$('#nextBtn').classList.remove('hidden');beginLevel()}else{levelIndex=0;totalScore=0;$('#nextBtn').classList.remove('hidden');beginLevel()}}
+function retry(){totalScore=Math.max(0,totalScore-3);$('#nextBtn').classList.remove('hidden');beginLevel()}
+function openHelp(){if(!started)return;paused=true;help.classList.remove('hidden')}
+function closeHelp(){help.classList.add('hidden');paused=false;if(bossUnlocked)nextAttackAt=performance.now()+1100}
+$('#startBtn').addEventListener('click',startAdventure);$('#helpBtn').addEventListener('click',openHelp);$('#closeHelp').addEventListener('click',closeHelp);$('#nextBtn').addEventListener('click',nextLevel);$('#retryBtn').addEventListener('click',retry);
+if(window.PointerEvent){game.addEventListener('pointerdown',down);game.addEventListener('pointermove',move);window.addEventListener('pointerup',up)}else{game.addEventListener('mousedown',down);game.addEventListener('mousemove',move);window.addEventListener('mouseup',up);game.addEventListener('touchstart',down,{passive:false});game.addEventListener('touchmove',move,{passive:false});window.addEventListener('touchend',up)}
+function frame(now){const dt=Math.min(40,now-lastFrame);lastFrame=now;if(started&&!paused){for(const o of things){if(!o.el.isConnected||o.type==='shark')continue;let x=parseFloat(o.el.style.left)||0,y=parseFloat(o.el.style.top)||40;x+=o.speed*dt*o.dir;y+=o.vy*dt;if(x>93){x=93;o.dir=-1;o.el.style.transform='scaleX(-1)'}if(x<-12){x=-12;o.dir=1;o.el.style.transform='scaleX(1)'}if(y>83||y<30)o.vy*=-1;o.el.style.left=x+'vw';o.el.style.top=clamp(y,30,83)+'vh'}if(bossUnlocked&&boss&&boss.el.isConnected&&!bossAttacking&&!bossVulnerable&&now>=nextAttackAt)sharkAttack(now)}requestAnimationFrame(frame)}
+window.addEventListener('resize',()=>setHook(clamp(hx,15,innerWidth-42),clamp(hy,innerHeight*.23,innerHeight-58)));setHook(hx,hy);requestAnimationFrame(frame)
+})();
+</script>
+</body>
+</html>
